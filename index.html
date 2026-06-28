@@ -1,0 +1,1023 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WARKOP DELAN - Pure HTML & CSS Smart Menu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <style>
+      /* --- 1. CORE DESIGN SYSTEM & CUSTOM VARIABLES --- */
+      :root {
+        --bg-main: #f8fafc;
+        --bg-card: #ffffff;
+        --text-main: #0f172a;
+        --text-muted: #64748b;
+        --primary: #f59e0b;
+        --navy: #0f172a;
+        --navy-light: #1e293b;
+        --glass-bg: rgba(255, 255, 255, 0.75);
+        --glass-border: rgba(255, 255, 255, 0.5);
+        --shadow-premium: 0 20px 40px -15px rgba(15, 23, 42, 0.06);
+        --shadow-neumorph: 6px 6px 12px #e2e8f0, -6px -6px 12px #ffffff;
+        --radius-lg: 24px;
+        --radius-md: 16px;
+      }
+
+      /* --- 2. PURE CSS DARK MODE CONTROLLER --- */
+      #darkmode-toggle {
+        display: none;
+      }
+      #darkmode-toggle:checked ~ *,
+      #darkmode-toggle:checked ~ body {
+        --bg-main: #090d16;
+        --bg-card: #131b2e;
+        --text-main: #f8fafc;
+        --text-muted: #94a3b8;
+        --glass-bg: rgba(19, 27, 46, 0.75);
+        --glass-border: rgba(255, 255, 255, 0.05);
+        --shadow-premium: 0 20px 40px -15px rgba(0, 0, 0, 0.5);
+        --shadow-neumorph: 4px 4px 10px #090d16, -4px -4px 10px #1d2844;
+      }
+
+      /* --- 3. BASE STYLES --- */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        background-color: var(--bg-main);
+        color: var(--text-main);
+        overflow-x: hidden;
+        transition:
+          background 0.4s ease,
+          color 0.4s ease;
+      }
+      .container {
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+      section {
+        padding: 60px 0;
+      }
+
+      /* --- 4. HEADER NAVBAR & REVOLUTIONARY SIDEBARS --- */
+      header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 900;
+        background: var(--glass-bg);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--glass-border);
+      }
+      .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 0;
+      }
+      .logo {
+        font-size: 1.4rem;
+        font-weight: 800;
+        color: var(--text-main);
+        text-decoration: none;
+      }
+      .logo span {
+        color: var(--primary);
+      }
+      .nav-actions {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+      }
+
+      .nav-btn,
+      .action-label-btn {
+        background: var(--bg-card);
+        border: none;
+        color: var(--text-main);
+        font-size: 1.2rem;
+        cursor: pointer;
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: var(--shadow-neumorph);
+        transition: 0.3s;
+      }
+      .nav-btn:hover,
+      .action-label-btn:hover {
+        color: var(--primary);
+        transform: translateY(-2px);
+      }
+
+      /* Icon Switcher based on status */
+      #darkmode-toggle:checked ~ header .fa-moon::before {
+        content: "\f185";
+        color: var(--primary);
+      }
+
+      /* --- 5. HERO & SCAN MEJA CONTROLLER (PURE CSS SIMULATION) --- */
+      .hero {
+        min-height: 85vh;
+        display: flex;
+        align-items: center;
+        background: linear-gradient(
+          135deg,
+          var(--navy) 0%,
+          var(--navy-light) 100%
+        );
+        color: #fff;
+        padding-top: 100px;
+      }
+      .hero h1 {
+        font-size: 3rem;
+        font-weight: 800;
+        line-height: 1.2;
+        margin-bottom: 20px;
+      }
+      .hero h1 span {
+        color: var(--primary);
+      }
+      .hero p {
+        color: #94a3b8;
+        margin-bottom: 30px;
+      }
+
+      .btn-gradient {
+        background: linear-gradient(135deg, var(--primary) 0%, #d97706 100%);
+        color: #fff;
+        padding: 14px 30px;
+        font-weight: 600;
+        border-radius: var(--radius-md);
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        box-shadow: 0 10px 25px rgba(245, 158, 11, 0.4);
+        transition: 0.3s;
+        cursor: pointer;
+      }
+      .btn-gradient:hover {
+        transform: translateY(-2px);
+      }
+
+      /* Radio Hack for Active Table Status */
+      #scan-trigger {
+        display: none;
+      }
+      .table-info-section {
+        padding: 30px 0;
+      }
+      .table-card {
+        background: var(--bg-card);
+        border-radius: var(--radius-md);
+        padding: 20px 24px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: var(--shadow-premium);
+        border: 1px solid var(--glass-border);
+        flex-wrap: wrap;
+        gap: 20px;
+      }
+      .status-badge {
+        background: #ef4444;
+        color: white;
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 600;
+      }
+
+      /* CSS Scan Event State Transformation */
+      #scan-trigger:checked ~ .table-info-section #lbl-meja {
+        color: var(--primary);
+        content: "MEJA 08";
+      }
+      #scan-trigger:checked ~ .table-info-section .status-badge {
+        background: #10b981;
+      }
+      #scan-trigger:checked ~ .table-info-section #lbl-status-text::before {
+        content: "Aktif Terhubung";
+      }
+      #scan-trigger:not(:checked)
+        ~ .table-info-section
+        #lbl-status-text::before {
+        content: "Belum Scan Meja";
+      }
+      #scan-trigger:checked ~ .table-info-section #lbl-meja-text::before {
+        content: "MEJA 08";
+      }
+      #scan-trigger:not(:checked) ~ .table-info-section #lbl-meja-text::before {
+        content: "PILIH MEJA";
+      }
+      #scan-trigger:checked ~ .table-info-section #lbl-waktu-text::before {
+        content: "19:40 WIB";
+      }
+      #scan-trigger:not(:checked)
+        ~ .table-info-section
+        #lbl-waktu-text::before {
+        content: "--:-- WIB";
+      }
+
+      /* --- 6. CATEGORY TABS FILTER (PURE CSS HACK) --- */
+      .search-filter-wrapper {
+        margin-bottom: 40px;
+        text-align: center;
+      }
+      .categories-tabs {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        list-style: none;
+        margin-top: 20px;
+      }
+      .tab-label {
+        padding: 10px 24px;
+        background: var(--bg-card);
+        color: var(--text-muted);
+        border-radius: 30px;
+        cursor: pointer;
+        font-weight: 500;
+        display: inline-block;
+        box-shadow: var(--shadow-neumorph);
+        transition: 0.3s;
+      }
+
+      /* Filter Radio Engine inputs hiding */
+      .filter-radio {
+        display: none;
+      }
+
+      /* Products Display Mapping Control Logic */
+      #radio-all:checked ~ * .tab-all,
+      #radio-kopi:checked ~ * .tab-kopi,
+      #radio-minuman:checked ~ * .tab-minuman,
+      #radio-makanan:checked ~ * .tab-makanan,
+      #radio-snack:checked ~ * .tab-snack {
+        background: var(--navy);
+        color: #fff;
+      }
+
+      .products-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 30px;
+      }
+      .product-card {
+        background: var(--bg-card);
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        box-shadow: var(--shadow-premium);
+        border: 1px solid var(--glass-border);
+        display: flex;
+        flex-direction: column;
+        transition: transform 0.3s;
+      }
+      .product-card:hover {
+        transform: translateY(-5px);
+      }
+      .product-img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+      }
+      .product-info {
+        padding: 20px;
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+      }
+      .product-title {
+        font-size: 1.15rem;
+        font-weight: 700;
+        margin-bottom: 8px;
+      }
+      .product-desc {
+        color: var(--text-muted);
+        font-size: 0.85rem;
+        margin-bottom: 15px;
+        line-height: 1.5;
+      }
+      .product-footer {
+        margin-top: auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .product-price {
+        font-size: 1.2rem;
+        font-weight: 800;
+        color: var(--primary);
+      }
+
+      /* Dynamic Item Visibility hiding manipulation based on tab selection */
+      .product-card {
+        display: none;
+      }
+      #radio-all:checked ~ * .product-card {
+        display: flex;
+      }
+      #radio-kopi:checked ~ * [data-cat="kopi"] {
+        display: flex;
+      }
+      #radio-minuman:checked ~ * [data-cat="minuman"] {
+        display: flex;
+      }
+      #radio-makanan:checked ~ * [data-cat="makanan"] {
+        display: flex;
+      }
+      #radio-snack:checked ~ * [data-cat="snack"] {
+        display: flex;
+      }
+
+      /* --- 7. CART SIDEBAR CONTROLLER (PURE CSS PUSH OVER VIA CHECKBOX) --- */
+      #cart-toggle-checkbox {
+        display: none;
+      }
+      .cart-sidebar {
+        position: fixed;
+        top: 0;
+        right: -450px;
+        width: 100%;
+        max-width: 450px;
+        height: 100vh;
+        background: var(--bg-card);
+        z-index: 1000;
+        box-shadow: -10px 0 40px rgba(0, 0, 0, 0.15);
+        transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        display: flex;
+        flex-direction: column;
+        padding: 24px;
+      }
+      #cart-toggle-checkbox:checked ~ .cart-sidebar {
+        right: 0;
+      }
+      .cart-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid var(--glass-border);
+        padding-bottom: 15px;
+      }
+      .close-cart-lbl {
+        font-size: 1.8rem;
+        cursor: pointer;
+        color: var(--text-main);
+      }
+
+      /* Pure Mock Shopping List inside Cart */
+      .cart-items-list {
+        flex-grow: 1;
+        overflow-y: auto;
+        padding: 20px 0;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+      }
+      .mock-cart-item {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        padding-bottom: 10px;
+      }
+      .mock-cart-item img {
+        width: 60px;
+        height: 60px;
+        border-radius: var(--radius-md);
+        object-fit: cover;
+      }
+
+      /* --- 8. LIVE QRIS & MEJA CAMERA POPUP (PURE CSS MODAL TARGET METHOD) --- */
+      .modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(15, 23, 42, 0.6);
+        backdrop-filter: blur(8px);
+        z-index: 2000;
+        display: none;
+        align-items: center;
+        justify-content: center;
+      }
+      .modal-overlay:target {
+        display: flex;
+      }
+      .modal-window {
+        background: var(--bg-card);
+        border-radius: var(--radius-lg);
+        width: 90%;
+        max-width: 450px;
+        padding: 30px;
+        text-align: center;
+        position: relative;
+        border: 1px solid var(--glass-border);
+      }
+      .close-modal-anchor {
+        position: absolute;
+        top: 15px;
+        right: 20px;
+        font-size: 1.6rem;
+        text-decoration: none;
+        color: var(--text-main);
+      }
+
+      /* Live Cam simulation window frame box layout graphic shape style css code */
+      .cam-frame-sim {
+        width: 100%;
+        height: 230px;
+        background: #000;
+        border-radius: var(--radius-md);
+        margin: 20px 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        position: relative;
+        overflow: hidden;
+      }
+      .cam-frame-sim::before {
+        content: "";
+        position: absolute;
+        width: 80%;
+        height: 2px;
+        background: #ef4444;
+        top: 0;
+        animation: scanLaser 2s linear infinite;
+      }
+      @keyframes scanLaser {
+        0% {
+          top: 10%;
+        }
+        50% {
+          top: 90%;
+        }
+        100% {
+          top: 10%;
+        }
+      }
+
+      /* QRIS Graphic Layout Element rules code styling */
+      .qris-header-title {
+        font-size: 1.4rem;
+        font-weight: 800;
+        color: #1e3a8a;
+        margin-bottom: 10px;
+      }
+      .qris-box-img {
+        width: 220px;
+        height: 220px;
+        margin: 15px auto;
+        padding: 10px;
+        background: #fff;
+        border: 1px solid #e2e8f0;
+        border-radius: var(--radius-md);
+      }
+      .qris-box-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+
+      /* --- 9. MODERN FOOTER & FLOATING UTILITIES --- */
+      footer {
+        background: var(--navy);
+        color: #94a3b8;
+        padding: 40px 0;
+        font-size: 0.9rem;
+        text-align: center;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+      }
+      .floating-wa {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        width: 60px;
+        height: 60px;
+        background: #25d366;
+        color: #fff;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.8rem;
+        box-shadow: 0 10px 25px rgba(37, 211, 102, 0.4);
+        text-decoration: none;
+        z-index: 800;
+      }
+    </style>
+  </head>
+  <body>
+    <input type="checkbox" id="darkmode-toggle" />
+    <input type="checkbox" id="scan-trigger" />
+    <input type="checkbox" id="cart-toggle-checkbox" />
+
+    <header>
+      <div class="container navbar">
+        <a href="#" class="logo">WARKOP<span>DELAN.</span></a>
+        <div class="nav-actions">
+          <label for="darkmode-toggle" class="action-label-btn">
+            <i class="fa-solid fa-moon"></i>
+          </label>
+          <label for="cart-toggle-checkbox" class="action-label-btn">
+            <i class="fa-solid fa-bag-shopping"></i>
+          </label>
+        </div>
+      </div>
+    </header>
+
+    <section class="hero" id="home">
+      <div
+        class="container"
+        style="
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+          align-items: center;
+          gap: 40px;
+        "
+      >
+        <div>
+          <h1>Sistem Pesan Pintar di <span>Warkop Delan</span></h1>
+          <p>
+            Nongkrong pintar tanpa antrean manual lama. Klik tombol scan di
+            bawah untuk mensimulasikan pemindaian kode meja barista Anda
+            sekarang juga!
+          </p>
+          <a href="#menu-headline-anchor" class="btn-gradient"
+            ><i class="fa-solid fa-mug-hot"></i> Buka Menu Kedai</a
+          >
+        </div>
+        <div style="text-align: center">
+          <div
+            style="background: rgba(255,255,255,0.05); padding: 40px; border-radius: var(--radius-lg); border: 1px solid rgba(255,255,255,0.1); inline-block;"
+          >
+            <a
+              href="#scanner-modal-view"
+              style="font-size: 7rem; color: var(--primary)"
+              ><i class="fa-solid fa-qrcode"></i
+            ></a>
+            <h3 style="color: #fff; margin-top: 15px">Simulasi Scan Meja</h3>
+            <p style="font-size: 0.8rem; color: #94a3b8">
+              Klik ikon QR di atas untuk membuka jendela scan kamera.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="table-info-section">
+      <div class="container">
+        <div class="table-card">
+          <div style="display: flex; align-items: center; gap: 15px">
+            <div
+              style="
+                width: 50px;
+                height: 50px;
+                background: rgba(245, 158, 11, 0.1);
+                border-radius: 50%;
+                color: var(--primary);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.3rem;
+              "
+            >
+              <i class="fa-solid fa-chair"></i>
+            </div>
+            <div>
+              <h4 style="font-weight: 700">Sesi Kedai Meja Terkini</h4>
+              <p style="color: var(--text-muted); font-size: 0.8rem">
+                Metode Integrasi Tanpa JS Script
+              </p>
+            </div>
+          </div>
+          <div
+            style="
+              display: flex;
+              gap: 30px;
+              align-items: center;
+              flex-wrap: wrap;
+            "
+          >
+            <div>
+              <span
+                style="
+                  font-size: 0.75rem;
+                  color: var(--text-muted);
+                  display: block;
+                "
+                >KODE SEAT</span
+              >
+              <strong style="font-size: 1.1rem" id="lbl-meja-text"></strong>
+            </div>
+            <div>
+              <span
+                style="
+                  font-size: 0.75rem;
+                  color: var(--text-muted);
+                  display: block;
+                "
+                >KONEKSI DATA</span
+              >
+              <span class="status-badge" id="lbl-status-text"></span>
+            </div>
+            <div>
+              <span
+                style="
+                  font-size: 0.75rem;
+                  color: var(--text-muted);
+                  display: block;
+                "
+                >LOG IN TIME</span
+              >
+              <strong style="font-size: 0.9rem" id="lbl-waktu-text"></strong>
+            </div>
+            <a
+              href="#scanner-modal-view"
+              class="btn-gradient"
+              style="padding: 10px 16px; font-size: 0.85rem"
+              ><i class="fa-solid fa-camera"></i> Scan QR Meja</a
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <input
+      type="radio"
+      name="menu-filter"
+      id="radio-all"
+      class="filter-radio"
+      checked
+    />
+    <input
+      type="radio"
+      name="menu-filter"
+      id="radio-kopi"
+      class="filter-radio"
+    />
+    <input
+      type="radio"
+      name="menu-filter"
+      id="radio-minuman"
+      class="filter-radio"
+    />
+    <input
+      type="radio"
+      name="menu-filter"
+      id="radio-makanan"
+      class="filter-radio"
+    />
+    <input
+      type="radio"
+      name="menu-filter"
+      id="radio-snack"
+      class="filter-radio"
+    />
+
+    <section id="menu-headline-anchor">
+      <div class="container">
+        <div class="search-filter-wrapper">
+          <h2 style="font-size: 2.2rem; font-weight: 800; margin-bottom: 10px">
+            Eksplorasi Cita Rasa Premium
+          </h2>
+          <p style="color: var(--text-muted)">
+            Pilih menu warkop favorit Anda langsung dari panel kategori pintar
+            CSS ini.
+          </p>
+
+          <ul class="categories-tabs">
+            <li>
+              <label for="radio-all" class="tab-label tab-all">Semua</label>
+            </li>
+            <li>
+              <label for="radio-kopi" class="tab-label tab-kopi"
+                >Kopi Racikan</label
+              >
+            </li>
+            <li>
+              <label for="radio-minuman" class="tab-label tab-minuman"
+                >Non-Coffee</label
+              >
+            </li>
+            <li>
+              <label for="radio-makanan" class="tab-label tab-makanan"
+                >Makanan</label
+              >
+            </li>
+            <li>
+              <label for="radio-snack" class="tab-label tab-snack"
+                >Cemilan</label
+              >
+            </li>
+          </ul>
+        </div>
+
+        <div class="products-grid">
+          <div class="product-card" data-cat="kopi">
+            <img
+              src="https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&q=80&w=400"
+              alt="Es Kopi"
+              class="product-img"
+            />
+            <div class="product-info">
+              <h3 class="product-title">Es Kopi Susu Delan</h3>
+              <p class="product-desc">
+                Espresso blend pilihan dengan racikan susu murni segar dan sirup
+                aren aren manis legit asli.
+              </p>
+              <div class="product-footer">
+                <span class="product-price">Rp 18.000</span>
+                <label
+                  for="cart-toggle-checkbox"
+                  class="btn-gradient"
+                  style="
+                    padding: 10px 14px;
+                    border-radius: 50%;
+                    font-size: 0.9rem;
+                  "
+                  ><i class="fa-solid fa-plus"></i
+                ></label>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card" data-cat="kopi">
+            <img
+              src="https://images.unsplash.com/photo-1510707577719-17ebd3393288?auto=format&fit=crop&q=80&w=400"
+              alt="Espresso"
+              class="product-img"
+            />
+            <div class="product-info">
+              <h3 class="product-title">Artisan Espresso Double</h3>
+              <p class="product-desc">
+                Ekstraksi ganda biji espresso murni kualitas super dengan aroma
+                wangi menusuk bertenaga tinggi.
+              </p>
+              <div class="product-footer">
+                <span class="product-price">Rp 15.000</span>
+                <label
+                  for="cart-toggle-checkbox"
+                  class="btn-gradient"
+                  style="padding: 10px 14px; border-radius: 50%"
+                  ><i class="fa-solid fa-plus"></i
+                ></label>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card" data-cat="minuman">
+            <img
+              src="https://images.unsplash.com/photo-1536256263959-770b48d82b0a?auto=format&fit=crop&q=80&w=400"
+              alt="Matcha"
+              class="product-img"
+            />
+            <div class="product-info">
+              <h3 class="product-title">Matcha Latte Premium</h3>
+              <p class="product-desc">
+                Seduhan bubuk pure matcha organik impor jepang disajikan dingin
+                super creamy nikmat.
+              </p>
+              <div class="product-footer">
+                <span class="product-price">Rp 22.000</span>
+                <label
+                  for="cart-toggle-checkbox"
+                  class="btn-gradient"
+                  style="padding: 10px 14px; border-radius: 50%"
+                  ><i class="fa-solid fa-plus"></i
+                ></label>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card" data-cat="makanan">
+            <img
+              src="https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&q=80&w=400"
+              alt="Nasi Goreng"
+              class="product-img"
+            />
+            <div class="product-info">
+              <h3 class="product-title">Nasi Goreng Spesial Delan</h3>
+              <p class="product-desc">
+                Nasi goreng bumbu legendaris racikan dapur delan bertabur telur
+                dadar gurih mantap.
+              </p>
+              <div class="product-footer">
+                <span class="product-price">Rp 25.000</span>
+                <label
+                  for="cart-toggle-checkbox"
+                  class="btn-gradient"
+                  style="padding: 10px 14px; border-radius: 50%"
+                  ><i class="fa-solid fa-plus"></i
+                ></label>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card" data-cat="snack">
+            <img
+              src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&q=80&w=400"
+              alt="Kentang"
+              class="product-img"
+            />
+            <div class="product-info">
+              <h3 class="product-title">Kentang Goreng Truffle Oil</h3>
+              <p class="product-desc">
+                French fries renyah krispi bertabur keju parmesan bubuk wangi &
+                balutan minyak truffle mewah.
+              </p>
+              <div class="product-footer">
+                <span class="product-price">Rp 18.000</span>
+                <label
+                  for="cart-toggle-checkbox"
+                  class="btn-gradient"
+                  style="padding: 10px 14px; border-radius: 50%"
+                  ><i class="fa-solid fa-plus"></i
+                ></label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="cart-sidebar">
+      <div class="cart-header">
+        <h3>Keranjang Meja Anda</h3>
+        <label for="cart-toggle-checkbox" class="close-cart-lbl">&times;</label>
+      </div>
+      <div class="cart-items-list">
+        <div class="mock-cart-item">
+          <img
+            src="https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&q=80&w=400"
+            alt="Es Kopi"
+          />
+          <div style="flex-grow: 1">
+            <h5 style="font-weight: 600">Es Kopi Susu Delan</h5>
+            <small style="color: var(--text-muted)">Jumlah: 1 Porsi</small>
+            <p
+              style="
+                color: var(--primary);
+                font-weight: 700;
+                font-size: 0.85rem;
+              "
+            >
+              Rp 18.000
+            </p>
+          </div>
+        </div>
+      </div>
+      <div style="border-top: 1px solid var(--glass-border); padding-top: 15px">
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            font-weight: 700;
+          "
+        >
+          <span>Total Estimasi</span>
+          <span>Rp 18.000</span>
+        </div>
+        <a
+          href="#qris-modal-gateway-view"
+          class="btn-gradient"
+          style="width: 100%; display: block; text-align: center"
+          ><i class="fa-solid fa-paper-plane"></i> Bayar QRIS Sekarang</a
+        >
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="scanner-modal-view">
+      <div class="modal-window">
+        <a href="#" class="close-modal-anchor">&times;</a>
+        <h3><i class="fa-solid fa-camera"></i> Scanner Kamera Meja</h3>
+        <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 5px">
+          Arahkan fokus kamera tepat di tengah barcode cetak meja kedai.
+        </p>
+
+        <div class="cam-frame-sim">
+          <i
+            class="fa-solid fa-qrcode"
+            style="font-size: 4rem; color: rgba(255, 255, 255, 0.2)"
+          ></i>
+          <span style="font-size: 0.75rem; margin-top: 10px; color: #94a3b8"
+            >Mencari Sinyal Kode Meja...</span
+          >
+        </div>
+
+        <label
+          for="scan-trigger"
+          onclick="location.href = '#'"
+          class="btn-gradient"
+          style="
+            padding: 10px 20px;
+            font-size: 0.85rem;
+            width: 100%;
+            justify-content: center;
+          "
+        >
+          <i class="fa-solid fa-circle-check"></i> Hubungkan Meja 08 (Simulasi)
+        </label>
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="qris-modal-gateway-view">
+      <div class="modal-window">
+        <a href="#" class="close-modal-anchor">&times;</a>
+        <div class="qris-header-title">
+          <i class="fa-solid fa-qrcode"></i> QRIS DIGITAL PAYMENT
+        </div>
+        <p style="font-size: 0.75rem; color: var(--text-muted)">
+          MERCHANDISE REG: WARKOP DELAN SERVER ONLY
+        </p>
+
+        <div
+          style="
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin: 15px 0;
+          "
+        >
+          Rp 18.000
+        </div>
+
+        <div class="qris-box-img">
+          <img
+            src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=WarkopDelanPureHTMLCSSTestSimulationGate"
+            alt="QRIS Barcode"
+          />
+        </div>
+
+        <p
+          style="
+            font-size: 0.8rem;
+            line-height: 1.4;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+          "
+        >
+          Silakan buka e-wallet Anda (Dana/Gopay/OVO) untuk melakukan pemindaian
+          tagihan meja di atas.
+        </p>
+
+        <a
+          href="#"
+          class="btn-gradient"
+          style="
+            background: #10b981;
+            width: 100%;
+            justify-content: center;
+            box-shadow: none;
+          "
+        >
+          <i class="fa-solid fa-circle-check"></i> Konfirmasi Selesai Bayar
+        </a>
+      </div>
+    </div>
+
+    <footer>
+      <div class="container">
+        <p style="font-weight: 600">WARKOP DELAN; 2026</p>
+        <p style="font-size: 0.75rem; color: #64748b; margin-top: 5px">
+          Built with 100% Zero JavaScript Framework Core Optimization Structure.
+        </p>
+      </div>
+    </footer>
+
+    <a
+      href="https://wa.me/628123456789?text=Permisi%20pelayan,%20saya%20butuh%20bantuan%20di%20meja"
+      class="floating-wa"
+      target="_blank"
+    >
+      <i class="fa-brands fa-whatsapp"></i>
+    </a>
+  </body>
+</html>
